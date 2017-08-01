@@ -43,7 +43,7 @@ val distance = { val dx = x - x0; val dy = y - y0; sqrt(dx * dx + dy * dy) }	//d
 { r = r * n; n -= 1 }	//此语句块的返回值为(),是个Unit类型, 因为n-=1是个赋值语句
 ```
 
-千万不要向python一样,这样赋值
+千万不要像python一样,这样赋值
 ```scala
 x=y=1	//y的值为1, x的值为(), 是个Unit类型
 ```
