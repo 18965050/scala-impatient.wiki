@@ -34,7 +34,7 @@ valueAtOneQuarter(ceil _) // 1.0
 valueAtOneQuarter(sqrt _) // 0.5 (because 0.5 × 0.5 = 0.25)
 ```
 
-valueAtOneQuarter的类型为`((Double) => Double) => Double`.注意,这是函数类型的表达方式, 即`(参数类型集合)=>返回值类型`
+valueAtOneQuarter的类型为`((Double) => Double) => Double`.其中, `(Double) => Double)`表示参数为函数. 注意,这是函数类型的表达方式, 即`(参数类型集合)=>返回值类型`
 
 带有函数参数的函数又被称为高阶函数.高阶函数也可以生成另一个函数
 ```scala

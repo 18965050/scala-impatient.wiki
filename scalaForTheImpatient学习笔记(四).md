@@ -90,7 +90,7 @@ Tuple3[Int, Double, java.lang.String]
 (Int, Double, java.lang.String)
 ```
 
-元组中元素可通过`_下标`的形式访问
+元组中元素可通过`_`下标的形式访问(注意: 元组下标从1开始)
 ```scala
 val t = (1, 3.14, "Fred")
 val second = t._2 // Sets second to 3.14

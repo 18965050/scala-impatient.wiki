@@ -172,14 +172,14 @@ import scala.collection.mutable._
 ```
 
 ### 隐式引入
-每个scala程序都隐世的引入如下包(就像Java隐式引入java.lang包一样)
+每个scala程序都隐式的引入如下包(就像Java隐式引入java.lang包一样)
 ```scala
 import java.lang._
 import scala._
 import Predef._
 ```
 
-需要注意的是, scala包会覆盖java.lang包, 因此,`scala.StringBuilder`会覆盖`java.lang.StringBuilder`,而不是报冲突
+需要注意的是, scala包会覆盖java.lang包, 因此,`scala.StringBuilder`(如果存在的话)会覆盖`java.lang.StringBuilder`,而不是报冲突
 
 由于scala包的隐式引入, 我们对于如下引入
 ```scala

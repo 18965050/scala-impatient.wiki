@@ -24,7 +24,7 @@ val contents = source.mkString
 for (c <- source) process c
 ```
 
-如果想查看某个字符, 但有不处理它(类似Java中的peek),可调用source对象的buffered方法.这样可以用head方法查看下一个字符, 但同时并不把它当做是已处理的字符
+如果想查看某个字符, 但又不处理它(类似Java中的peek),可调用source对象的buffered方法.这样可以用head方法查看下一个字符, 但同时并不把它当做是已处理的字符
 ```scala
 val source = Source.fromFile("myfile.txt", "UTF-8")
 val iter = source.buffered

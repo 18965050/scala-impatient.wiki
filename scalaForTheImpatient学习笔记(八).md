@@ -13,7 +13,7 @@ class Person {
 }
 ```
 
-override可以做多个常见情况下给出错误提示
+override可以在多个常见情况下给出错误提示
 - 拼错了要覆写的方法名
 - 不小心在新方法中使用了错误的参数类型
 - 超类中新增了新的方法, 而此方法和子类方法抵触等等
@@ -69,7 +69,7 @@ java.awt.Rectangle(x, y, width, width)
 ```
 
 ### 重写字段
-如前所述, scala的字段包含一个私有字段个getter/setter方法. 在子类中, 可以使用另一个同名的val重写一个val或不带参数的def方法. 
+如前所述, scala的字段包含一个私有字段和getter/setter方法. 在子类中, 可以使用另一个同名的val重写一个val或不带参数的def方法. 
 ```scala
 class Person(val name: String) {
 	override def toString = getClass.getName + "[name=" + name + "]"
@@ -161,10 +161,17 @@ class Ant extends Creature {
 }
 ```
 
-上例中Creature.env长度最终是多少. 10? 2?  实际上其最终的长度为0
+上例中Creature.env长度最终是多少. 10? 2?  实际上其最终的长度为0.这是由于:
+1. Ant构造器在构造前,先调用Creature的构造器
+2. Creature构造器将range设置为10
+3. Creature构造器初始化env数组,但需要注意的是这里数组的长度为调用了range的取值器(getter)方法
+4. 由于子类Ant重写了(override)range字段,但此时子类中的range还未被初始化,因此返回了0,这样env数组长度就为0
+5. 子类ant初始化,range设置为2,但父类env的长度却是0. 
+
+出现这个问题的关键原因在于构造器内不应该依赖会被覆写的val的值
 
 可以有以下几种方案解决:
-- 声明range为final字段
+- 声明range为final字段,防止被覆写
 - 超类中将val声明为lazy, 这样很安全但不高效
 - 使用提前语法定义.
 	```scala
@@ -184,7 +191,7 @@ class Ant extends Creature {
 - AnyRef追加了来自Java Object的wait/notify/notifyAll方法. 同时, 提供了一个带参数的方法`synchronized`,等同于Java中的synchronized块
 - 所有scala类都实现了ScalaObject接口, 这是个标记接口
 - Null类型的唯一实例为null值, 可以将null值赋给任何引用,但不能赋值给值类型的对象. 比如, 不能将null赋值给Int类型
-- Noting类型没有实例,它对于泛型类型时常有用.比如, 空列表Nil的类型为List[Nothing], 它是List[T]的值类型, T可以是任何类型
+- Nothing类型没有实例,它对于泛型类型时常有用.比如, 空列表Nil的类型为List[Nothing], 它是List[T]的值类型, T可以是任何类型
 
 注意: Nothing和Java中的void不是一个类型. Java中的void在scala中表示为Unit类型, 该类型有一个值, 即`()`
 

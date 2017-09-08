@@ -84,6 +84,7 @@ class Fraction(n: Int, d: Int) {
 	...
 }
 
+//注意: apply方法用于对象(object)中,在类(class)中定义是没有意义的. 因为类方法需要通过对象调用
 object Fraction {
 	def apply(n: Int, d: Int) = new Fraction(n, d)
 }
