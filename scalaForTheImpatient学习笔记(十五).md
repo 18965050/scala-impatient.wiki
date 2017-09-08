@@ -144,3 +144,74 @@ case _ => "?"
 
 另一个常见的优化是方法内联,即方法调用语句替换为被调用的方法体.可以使用`@inline`或`@noinline`来告诉scala编译器要不要内联
 
+#### 可省略方法
+`@elidable`注解可给那些在生产代码中移除的方法打上标记.比如
+```scala
+@elidable(500) def dump(props: Map[String, String]) { ... }
+
+//如果进行如下编译,则上述代码不会被生成
+scalac -Xelide-below 800 myprog.scala
+```
+
+`@elidable`对象定义了如下数值常亮:
+- MAXIMUM or OFF = Int.MaxValue
+- ASSERTION = 2000
+- SEVERE = 1000
+- WARNING = 900
+- INFO = 800
+- CONFIG = 700
+- FINE = 500
+- FINER = 400
+- FINEST = 300
+- MINIMUM or ALL = Int.MinValue
+
+可在注解中或命令中使用
+```scala
+import scala.annotation.elidable._
+@elidable(FINE) def dump(props: Map[String, String]) { ... }
+
+scalac -Xelide-below INFO myprog.scala
+```
+
+上述命令中如果不指定`-Xelide-below`,则注解值低于1000的方法会被省略,剩下SEVERE方法和断言,但会去掉所有警告
+
+注意: ALL和OFF级别会让人感到困惑.注解`@elide(ALL)`表示方法总被省略,而`@elide(OFF)`表示方法永不被省略.但`-Xelide-below OFF`的意思却为省略所有方法,而`-Xelide-below ALL`表示什么都不要省略.这就是后来又增加了MAXIMUM和MINIMUM的原因.
+
+#### 基本类型的特殊化
+打包和解包基本类型的值是不高效的,但这在泛型代码中却很常见.比如如下的例子
+```scala
+def allDifferent[T](x: T, y: T, z: T) = x != y && x != z && y != z
+```
+
+如果你调用`allDifferent(3,4,5)`,则在方法被调用前,每个整数都会被转换为Integer.
+当然, 我们可以给出一个重载版本
+```scala
+def allDifferent(x: Int, y: Int, z: Int) = ...
+```
+
+这样, 可防止基本类型被打包.通过使用`@specialized`注解, 可以让scala编译器自动生成这些方法,而不需要手动去写.
+```scala
+def allDifferent[@specialized T](x: T, y: T, z: T) = ...
+```
+
+也可以将特殊化限定在所有可选类型的子集中:
+```scala
+def allDifferent[@specialized(Long, Double) T](x: T, y: T, z: T) = ...
+```
+
+在注解构造器中, 你可以指定如下类型的任意子集:
+```scala
+Unit, Boolean, Byte, Short, Char, Int, Long, Float, Double
+```
+
+### 用于错误和告警的注解
+scala的`@deprecated`注解不同于Java中的`@deprecated`注解, 其拥有两个选填参数:message和since.此外, 还有如下注解:
+- `@deprecatedName`: 可被用于参数上,并给出一个改参数之前使用过的名称
+	```scala
+	//注意注解构造器参数是一个单引号开头的名称,其比字符串效率更高
+	def draw(@deprecatedName('sz) size: Int, style: Int = NORMAL)
+	```
+- `@implicitNotFound`:用于在某个隐式参数不存在的时候生成有意义的错误提示
+- `@unchecked`
+- `@uncheckedVariance`: 取消与类型相关的错误提示
+
