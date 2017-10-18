@@ -126,9 +126,9 @@ package people {
 ### 包可见性
 ```scala
 package com.horstmann.impatient.people
-	class Person {
-		//在自己的包中可见
-		private[people] def description = "A person with name " + name
+class Person {
+	//在自己的包中可见
+	private[people] def description = "A person with name " + name
 	...
 }
 
