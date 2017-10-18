@@ -48,7 +48,7 @@ valueAtOneQuarter((x: Double) => 3 * x)
 valueAtOneQuarter((x) => 3 * x)
 //如果只有一个参数, ()也不需要了
 valueAtOneQuarter(x => 3 * x)
-//如果参数再=>右侧只出现一次,可使用_
+//如果参数在=>右侧只出现一次,可使用_
 valueAtOneQuarter(3 * _)
 ```
 

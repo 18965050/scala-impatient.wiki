@@ -53,7 +53,7 @@ class unchecked extends annotation.Annotation
 
 注解类可以选择扩展`StaticAnnotation`或`ClassfileAnnotation`.`StaticAnnotation`在编译单元中可见(其将放置Scala特有的元数据到类文件中),而`ClassfileAnnotation`的本意是在类文件中生成Java注解元数据
 
-如果想要实现一个新的Java注解,则需要用Java来编写改注解.但可以在Scala中使用
+如果想要实现一个新的Java注解,则需要用Java来编写该注解.但可以在Scala中使用
 
 ### 针对Java特性的注解
 对于一些不是很常用的java的特性, scala使用注解而不是修饰符关键词
